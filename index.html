@@ -26,7 +26,8 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
   <link rel="apple-touch-icon" href="./icons/icon-192.png" />
-  <link rel="stylesheet" href="./style.css?v=2.7.0" />
+  <link rel="stylesheet" href="./style.css?v=2.7.2" />
+  <noscript><style>.boot{display:none!important}body.boot-running{overflow:auto!important}body.boot-running .topbar,body.boot-running .rail,body.boot-running .page-shell,body.boot-running .footer,.reveal{opacity:1!important;transform:none!important;visibility:visible!important;pointer-events:auto!important}</style></noscript>
 
   <script type="application/ld+json">
   {
@@ -69,6 +70,7 @@
     </a>
 
     <nav class="topnav" aria-label="Primary navigation">
+      <a href="#apps">Applications</a>
       <a href="#modules">Modules</a>
       <a href="#feed">Signals</a>
       <a href="./updates.html">Updates</a>
@@ -99,7 +101,8 @@
         </p>
 
         <div class="hero-actions">
-          <a class="cta" href="#modules">View System Modules</a>
+          <a class="cta" href="#apps">Open Applications</a>
+          <a class="secondary-cta" href="#modules">View System Modules</a>
           <a class="secondary-cta" href="./updates.html">Read Signals</a>
           <button class="secondary-cta" type="button" data-command-shortcut="open command">Open Command Console</button>
         </div>
@@ -111,8 +114,8 @@
           <b>ACTIVE</b>
         </div>
         <div class="metric-grid">
-          <div class="metric"><span id="metricModules">08</span><small>public modules</small></div>
-          <div class="metric"><span>03</span><small>tool layers</small></div>
+          <div class="metric"><span id="metricModules">14</span><small>indexed modules</small></div>
+          <div class="metric"><span>03</span><small>web applications</small></div>
           <div class="metric"><span>02</span><small>AI systems</small></div>
           <div class="metric"><span>LIVE</span><small>field ops</small></div>
         </div>
@@ -142,6 +145,33 @@
       <div><span>COMMAND</span><strong>READY</strong></div>
     </section>
 
+    <section class="app-launcher" id="apps" aria-labelledby="appsTitle">
+      <div class="section-heading">
+        <div><span class="eyebrow">APPLICATIONS</span><h2 id="appsTitle">Open your workspace.</h2></div>
+        <p>Access LKNZMZD applications in one place. Each app keeps its own workspace and data.</p>
+      </div>
+      <div class="app-launch-grid">
+        <article class="module-card app-launch-card">
+          <div class="module-meta"><span class="module-id">APP-01</span></div>
+          <h3>Career Manager</h3>
+          <p class="module-desc">Build a professional profile, track work history, skills, projects, achievements and career goals.</p>
+          <a class="module-link" href="https://career.lknzmzd.com/#overview" target="_blank" rel="noopener noreferrer"><span>Open Career Manager</span><span aria-hidden="true">→</span></a>
+        </article>
+        <article class="module-card app-launch-card">
+          <div class="module-meta"><span class="module-id">APP-02</span></div>
+          <h3>OWNIT</h3>
+          <p class="module-desc">Organize home inventory, receipts, warranties, maintenance history and moving plans.</p>
+          <a class="module-link" href="https://ownit.lknzmzd.com/" target="_blank" rel="noopener noreferrer"><span>Open OWNIT</span><span aria-hidden="true">→</span></a>
+        </article>
+        <article class="module-card app-launch-card">
+          <div class="module-meta"><span class="module-id">APP-03</span></div>
+          <h3>LearnFlow</h3>
+          <p class="module-desc">Turn documents and notes into flashcards, then practice with scheduled reviews.</p>
+          <a class="module-link" href="https://learnflow.lknzmzd.com/" target="_blank" rel="noopener noreferrer"><span>Open LearnFlow</span><span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+    </section>
+
     <section class="section-heading reveal" id="modules">
       <div>
         <span class="eyebrow">MODULE INDEX</span>
@@ -152,6 +182,7 @@
 
     <section class="module-toolbar reveal" aria-label="Module filters">
       <button class="filter-btn active" type="button" data-filter="all">All</button>
+      <button class="filter-btn" type="button" data-filter="apps">Applications</button>
       <button class="filter-btn" type="button" data-filter="public">Public Layer</button>
       <button class="filter-btn" type="button" data-filter="tooling">Tooling Layer</button>
       <button class="filter-btn" type="button" data-filter="ai">AI Layer</button>
@@ -206,13 +237,13 @@
         <span>COMMAND PALETTE</span>
         <button type="button" id="closeCommand" aria-label="Close command palette">×</button>
       </div>
-      <input id="commandInput" type="text" autocomplete="off" spellcheck="false" placeholder="Type: open lab, signals, subscribe, status, doctrine, help..." />
+      <input id="commandInput" type="text" autocomplete="off" spellcheck="false" placeholder="Type: apps, open career, open ownit, open learnflow, help..." />
       <div class="command-output" id="commandOutput">
-        <p><b>ready</b> — routes loaded. Try <code>open lab</code>, <code>signals</code>, <code>subscribe</code>, or <code>help</code>.</p>
+        <p><b>ready</b> — routes loaded. Try <code>apps</code>, <code>open career</code>, <code>signals</code>, <code>subscribe</code>, or <code>help</code>.</p>
       </div>
     </div>
   </dialog>
 
-  <script src="./main.js?v=2.7.0" type="module"></script>
+  <script src="./main.js?v=2.7.2" type="module"></script>
 </body>
 </html>

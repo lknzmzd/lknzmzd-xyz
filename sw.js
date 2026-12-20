@@ -1,4 +1,4 @@
-const CACHE_VERSION = "lknzmzd-v2.7.1";
+const CACHE_VERSION = "lknzmzd-v2.7.2";
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 
 self.addEventListener("install", (event) => {

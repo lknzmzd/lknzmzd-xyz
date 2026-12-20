@@ -2,6 +2,9 @@ const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
 
 const FALLBACK_SYSTEMS = [
+  {"id":"APP-01","name":"Career Manager","layer":"apps","type":"Career & Professional Development","status":"ACTIVE","url":"https://career.lknzmzd.com/#overview","description":"Build a professional profile, track work history, skills, projects, achievements and career goals.","input":"experience, skills, career evidence","process":"organize, link, track","output":"personal career workspace"},
+  {"id":"APP-02","name":"OWNIT","layer":"apps","type":"Home & Asset Management","status":"ACTIVE","url":"https://ownit.lknzmzd.com/","description":"Organize home inventory, receipts, warranties, maintenance history and moving plans.","input":"assets, receipts, warranty records","process":"catalog, track, report","output":"organized home inventory"},
+  {"id":"APP-03","name":"LearnFlow","layer":"apps","type":"Learning & Study Tools","status":"ACTIVE","url":"https://learnflow.lknzmzd.com/","description":"Turn documents and notes into flashcards, then practice with scheduled reviews.","input":"documents, notes, flashcards","process":"import, create, recall, review","output":"personal study workspace"},
   { id: "PL-01", name: "Engineering Lab", layer: "public", type: "Public Layer", status: "ACTIVE", url: "https://www.lknzmzd.com/", description: "Primary project surface for robotics, embedded systems, experiments, and engineering builds.", input: "robotics concepts, hardware builds, project logs", process: "prototype, document, iterate, publish", output: "public engineering archive" },
   { id: "TL-01", name: "TK Service Tool", layer: "tooling", type: "Field Operations Tool", status: "LIVE", url: "https://tkservice.lknzmzd.xyz/", description: "Warehouse robot incident parser and reporting interface for operational teams.", input: "raw incidents, robot IDs, shift logs", process: "parse, classify, validate, export", output: "Feishu-ready TSV + analytics" },
   { id: "AI-01", name: "Instagram AI Manager", layer: "ai", type: "AI Automation Layer", status: "DEV", url: "https://ai.lknzmzd.xyz/", description: "Content generation, image rendering, approval, scheduling, and publishing pipeline.", input: "ideas, prompts, schedules", process: "generate, approve, render, publish", output: "scheduled AI content" },
@@ -137,6 +140,10 @@ const ROUTES = {
   subscribe: "./subscribe.html",
   unsubscribe: "./unsubscribe.html",
   admin: "./admin.html",
+  career: "https://career.lknzmzd.com/#overview",
+  ownit: "https://ownit.lknzmzd.com/",
+  learnflow: "https://learnflow.lknzmzd.com/",
+  apps: "./index.html#apps",
   home: "./index.html"
 };
 
@@ -412,7 +419,7 @@ function initCanvas() {
 
 async function loadSystems() {
   try {
-    const response = await fetch("./systems.json", { cache: "no-store" });
+    const response = await fetch("./systems.json?v=2.7.2", { cache: "no-store" });
     if (!response.ok) throw new Error("systems.json not available");
     systems = await response.json();
   } catch (error) {
@@ -592,6 +599,10 @@ function routeTo(key) {
 
 function commandHelp() {
   return `
+    <div class="command-row"><span><b>apps</b><br/>Open application launcher</span><button data-route="apps">RUN</button></div>
+    <div class="command-row"><span><b>open career</b><br/>Career Manager</span><button data-route="career">RUN</button></div>
+    <div class="command-row"><span><b>open ownit</b><br/>Home inventory</span><button data-route="ownit">RUN</button></div>
+    <div class="command-row"><span><b>open learnflow</b><br/>Study and flashcards</span><button data-route="learnflow">RUN</button></div>
     <div class="command-row"><span><b>open lab</b><br/>Engineering Lab / lknzmzd.com</span><button data-route="lab">RUN</button></div>
     <div class="command-row"><span><b>open portfolio</b><br/>Professional profile route</span><button data-route="portfolio">RUN</button></div>
     <div class="command-row"><span><b>open tk</b><br/>TK Service field tool</span><button data-route="tk">RUN</button></div>
@@ -643,6 +654,13 @@ function runCommand(raw) {
     remove: "unsubscribe",
     admin: "admin",
     control: "admin",
+    apps: "apps",
+    applications: "apps",
+    career: "career",
+    "career manager": "career",
+    ownit: "ownit",
+    learnflow: "learnflow",
+    "learn flow": "learnflow",
     home: "home"
   }[normalized];
 

@@ -24,6 +24,42 @@
     "output": "career-facing profile"
   },
   {
+    "id": "APP-01",
+    "name": "Career Manager",
+    "layer": "apps",
+    "type": "Career & Professional Development",
+    "status": "ACTIVE",
+    "url": "https://career.lknzmzd.com/#overview",
+    "description": "Build a professional profile, track work history, skills, projects, achievements and career goals.",
+    "input": "experience, skills, career evidence",
+    "process": "organize, link, track",
+    "output": "personal career workspace"
+  },
+  {
+    "id": "APP-02",
+    "name": "OWNIT",
+    "layer": "apps",
+    "type": "Home & Asset Management",
+    "status": "ACTIVE",
+    "url": "https://ownit.lknzmzd.com/",
+    "description": "Organize home inventory, receipts, warranties, maintenance history and moving plans.",
+    "input": "assets, receipts, warranty records",
+    "process": "catalog, track, report",
+    "output": "organized home inventory"
+  },
+  {
+    "id": "APP-03",
+    "name": "LearnFlow",
+    "layer": "apps",
+    "type": "Learning & Study Tools",
+    "status": "ACTIVE",
+    "url": "https://learnflow.lknzmzd.com/",
+    "description": "Turn documents and notes into flashcards, then practice with scheduled reviews.",
+    "input": "documents, notes, flashcards",
+    "process": "import, create, recall, review",
+    "output": "personal study workspace"
+  },
+  {
     "id": "TL-01",
     "name": "TK Service Tool",
     "layer": "tooling",

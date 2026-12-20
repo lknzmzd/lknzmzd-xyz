@@ -92,3 +92,8 @@ Supabase delivery log appears
 ## Version
 
 `LKNZMZD.XYZ / V2.7.0`
+
+
+## Application gateway (v2.7.2)
+
+The home page includes an Applications launcher for Career Manager, OWNIT and LearnFlow. All three are also registered in `systems.json` (Applications filter and status route map) and `routes.json` / the command palette (`apps`, `open career`, `open ownit`, `open learnflow`). Each app opens its existing domain; its storage, authentication and deployment remain independent. Adding an app requires a verified public URL and matching updates to the launcher, registry, fallback registry and command routes. No Signals backend settings or data migrations are needed.

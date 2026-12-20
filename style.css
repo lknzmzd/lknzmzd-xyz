@@ -795,3 +795,9 @@ h1{
   border-color: rgba(120, 234, 255, 0.22);
   background: rgba(120, 234, 255, 0.055);
 }
+/* Application launcher — V2.7.2 */
+.app-launcher{scroll-margin-top:160px;margin-bottom:64px}
+.app-launch-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.app-launch-card{min-height:0}
+.app-launch-card .module-link{margin-top:auto}
+@media (max-width:820px){.app-launch-grid{grid-template-columns:1fr}.app-launcher{margin-bottom:48px}}

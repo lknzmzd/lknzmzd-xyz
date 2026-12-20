@@ -15,5 +15,9 @@
   "unsubscribe": "./unsubscribe.html",
   "admin": "./admin.html",
   "count": "https://signals.lknzmzd.xyz/count",
-  "export": "https://signals.lknzmzd.xyz/admin/export"
+  "export": "https://signals.lknzmzd.xyz/admin/export",
+  "career": "https://career.lknzmzd.com/#overview",
+  "ownit": "https://ownit.lknzmzd.com/",
+  "learnflow": "https://learnflow.lknzmzd.com/",
+  "apps": "./index.html#apps"
 }
