@@ -1,21 +1,74 @@
 <!doctype html>
 <html lang="en">
 <head>
+  <base href="/">
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>LKNZMZD — Route Not Found</title>
-  <link rel="stylesheet" href="./style.css?v=2.7.0" />
+  <link rel="stylesheet" href="./style.css?v=3.0.0" />
+  <link rel="preload" href="./assets/Inter_400Regular.woff2" as="font" type="font/woff2" crossorigin>
 </head>
-<body>
-  <canvas id="systemCanvas" aria-hidden="true"></canvas>
-  <div class="noise" aria-hidden="true"></div>
-  <div class="scanline" aria-hidden="true"></div>
-  <main class="notfound-card">
+<body data-page="404">
+
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap bar">
+      <a class="wordmark" href="./index.html" aria-label="LKNZMZD home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>LKNZMZD<span>.XYZ</span></span></a>
+      <nav id="navigation" aria-label="Main navigation">
+        <a href="./index.html#modules">Modules</a>
+        <a href="./index.html#feed">Signals</a>
+        <a href="./updates.html">Updates</a>
+        <a href="./status.html">Status</a>
+        <a href="./division.html">Doctrine</a>
+      </nav>
+      <div class="actions">
+        <button type="button" class="command-toggle" id="openCommand" aria-label="Open command palette" aria-keyshortcuts="Control+k Meta+k" title="Command palette"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#Terminal"/></svg><kbd>Ctrl K</kbd></button>
+        <a class="primary lab" href="https://www.lknzmzd.com/" target="_blank" rel="noopener noreferrer">Enter Lab <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#ArrowUpRight"/></svg></a>
+        <button type="button" id="menuToggle" aria-expanded="false" aria-label="Toggle navigation" aria-controls="navigation"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#Menu"/></svg><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#X"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main id="content" class="notfound-card">
     <div class="eyebrow"><span class="pulse-dot"></span> ROUTE FAILURE</div>
     <h1>404</h1>
     <p>The requested module route does not exist in the public gateway index.</p>
     <a class="cta" href="./index.html">Return to Gateway</a>
   </main>
-  <script src="./main.js?v=2.7.2" type="module"></script>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div><a class="wordmark" href="./index.html" aria-label="LKNZMZD home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>LKNZMZD<span>.XYZ</span></span></a><p>Ilkin Azimzade · Robotics, automation, and AI workflows</p></div>
+      <nav aria-label="Gateway links">
+        <a href="./index.html#apps">Applications</a>
+        <a href="./index.html#extensions">Extensions</a>
+        <a href="https://www.lknzmzd.com/" target="_blank" rel="noopener noreferrer">Engineering Lab</a>
+        <a href="https://www.lknzmzd.net/" target="_blank" rel="noopener noreferrer">Portfolio / CV</a>
+        <a href="./division.html">Doctrine</a>
+      </nav>
+      <nav aria-label="Signals links">
+        <a href="./updates.html">Signals archive</a>
+        <a href="./subscribe.html">Subscribe</a>
+        <a href="./unsubscribe.html">Unsubscribe</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="./status.html">Status</a>
+      </nav>
+      <nav aria-label="More from LKNZMZD">
+        <a href="https://instagram.com/lknzmzdx" target="_blank" rel="noopener noreferrer">Instagram <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#ArrowUpRight"/></svg></a>
+        <a href="https://youtube.com/@Lknzmzd" target="_blank" rel="noopener noreferrer">YouTube <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#ArrowUpRight"/></svg></a>
+        <a href="./index.html?intro=1">Play intro</a>
+      </nav>
+    </div>
+  </footer>
+  <dialog class="overlay" id="commandDialog" aria-label="Command palette">
+    <div class="dialog-body">
+      <div class="cmd-line"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#Terminal"/></svg><input type="text" id="commandInput" aria-label="Search commands" placeholder="Find a module or type a command…" autocomplete="off" spellcheck="false">
+        <button class="icon-button" id="closeCommand" data-close aria-label="Close command palette"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#X"/></svg></button>
+      </div>
+      <div class="command-output" id="commandOutput"></div>
+      <p class="command-hint">↑ ↓ Navigate &nbsp; · &nbsp; Enter Open &nbsp; · &nbsp; Esc Close</p>
+    </div>
+  </dialog>
+  <dialog class="overlay" id="moduleDialog" aria-labelledby="detailTitle"><div id="moduleDetails" class="dialog-body"></div></dialog>
+  <div id="toast" role="status"></div>
+  <script type="module" src="./main.js?v=3.0.0"></script>
 </body>
 </html>

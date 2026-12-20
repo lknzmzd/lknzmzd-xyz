@@ -1,4 +1,27 @@
-# LKNZMZD.XYZ V2.7 — Email Sending Integration
+# LKNZMZD.XYZ · Systems Gateway 3.0
+
+[Directory](https://lknzmzd.xyz/#modules) · [Web applications](https://lknzmzd.xyz/#apps) · [Chrome extensions](https://lknzmzd.xyz/#extensions) · [Updates](https://lknzmzd.xyz/updates.html)
+
+The gateway has a single searchable directory. The first three entries launch Career Manager, OWNIT and LearnFlow on their original domains. Six Chrome extension entries point to their public GitHub projects. The details dialog retains the full project description and its input, process and output. Status labels describe project stages and access, without probing external hosts.
+
+- Use the bookmark icon to save a module, then open Saved. Saved IDs and the layout preference stay in the current browser profile. Searches stay on the page.
+- Press / to search, or Ctrl+K (⌘ K on Mac) for commands. Try `open ownit`, `extensions`, `modules`, `latest` or `help`.
+- Use the footer's Play intro link to replay the identity animation. The gateway opens directly by default.
+- All existing module IDs, application URLs, subscription endpoints, and Signals history remain available. No database or Worker migration is required for 3.0.
+
+## Maintaining the directory
+
+Edit `systems.json` for the grid, list, status page and palette. Keep IDs and command keys unique. A pending project has URL `#`. When publishing an extension homepage, replace the GitHub URL with the verified HTTPS URL, update its status from SOURCE, and sync its alias in `routes.json` and fallback link in `index.html`. Use a symbol from `assets/icons.svg` and a tile color defined in `style.css`.
+
+Run `node tests/directory.mjs` to validate the catalog, links, icons, and static content. Serve this directory with `python3 -m http.server 8080 --bind 127.0.0.1` and open http://127.0.0.1:8080/ for local testing. Use test doubles for subscription and administration endpoints during UI checks.
+
+## Static site
+
+The root directory is the deployable site. It uses standard browser modules and local assets, with no build step. `main.js` handles navigation and search. `signals.js` keeps the subscription and admin controls separate from the directory. `archive.js` renders the update history. The service worker only handles same-origin public assets and selected public pages.
+
+Local fonts use the SIL Open Font License. Lucide icons and the font licenses are in `assets/`. The rest of the repository retains its existing license.
+
+## Signals email integration (v2.7)
 
 V2.7 upgrades the working V2.6 subscriber control layer into a controlled email sending layer.
 
@@ -15,7 +38,7 @@ V2.7 upgrades the working V2.6 subscriber control layer into a controlled email 
 - Admin email status endpoint.
 - Frontend `admin.html` email control panel.
 
-## New Worker endpoints
+## Worker endpoints
 
 ```text
 GET  /admin/email/status
@@ -77,7 +100,7 @@ Frontend: https://lknzmzd.xyz
 Backend:  https://signals.lknzmzd.xyz
 ```
 
-## Brutal rule
+## Before broadcasting
 
 Do not broadcast until these are proven:
 
@@ -88,12 +111,3 @@ unsubscribe link works
 Supabase campaign log appears
 Supabase delivery log appears
 ```
-
-## Version
-
-`LKNZMZD.XYZ / V2.7.0`
-
-
-## Application gateway (v2.7.2)
-
-The home page includes an Applications launcher for Career Manager, OWNIT and LearnFlow. All three are also registered in `systems.json` (Applications filter and status route map) and `routes.json` / the command palette (`apps`, `open career`, `open ownit`, `open learnflow`). Each app opens its existing domain; its storage, authentication and deployment remain independent. Adding an app requires a verified public URL and matching updates to the launcher, registry, fallback registry and command routes. No Signals backend settings or data migrations are needed.

@@ -1,29 +1,5 @@
 [
   {
-    "id": "PL-01",
-    "name": "Engineering Lab",
-    "layer": "public",
-    "type": "Public Layer",
-    "status": "ACTIVE",
-    "url": "https://www.lknzmzd.com/",
-    "description": "Primary project surface for robotics, embedded systems, experiments, and engineering builds.",
-    "input": "robotics concepts, hardware builds, project logs",
-    "process": "prototype, document, iterate, publish",
-    "output": "public engineering archive"
-  },
-  {
-    "id": "PL-02",
-    "name": "Portfolio / CV",
-    "layer": "public",
-    "type": "Professional Layer",
-    "status": "ACTIVE",
-    "url": "https://www.lknzmzd.net/",
-    "description": "Professional identity layer for robotics field engineering, automation experience, and career positioning.",
-    "input": "experience, skills, projects",
-    "process": "structure, translate, position",
-    "output": "career-facing profile"
-  },
-  {
     "id": "APP-01",
     "name": "Career Manager",
     "layer": "apps",
@@ -33,7 +9,11 @@
     "description": "Build a professional profile, track work history, skills, projects, achievements and career goals.",
     "input": "experience, skills, career evidence",
     "process": "organize, link, track",
-    "output": "personal career workspace"
+    "output": "personal career workspace",
+    "icon": "BriefcaseBusiness",
+    "color": "blue",
+    "command": "career",
+    "summary": "Track your experience, projects, skills, and career goals in one professional profile."
   },
   {
     "id": "APP-02",
@@ -45,7 +25,11 @@
     "description": "Organize home inventory, receipts, warranties, maintenance history and moving plans.",
     "input": "assets, receipts, warranty records",
     "process": "catalog, track, report",
-    "output": "organized home inventory"
+    "output": "organized home inventory",
+    "icon": "Package",
+    "color": "mint",
+    "command": "ownit",
+    "summary": "Keep your home inventory, receipts, warranties, and maintenance records together."
   },
   {
     "id": "APP-03",
@@ -57,7 +41,43 @@
     "description": "Turn documents and notes into flashcards, then practice with scheduled reviews.",
     "input": "documents, notes, flashcards",
     "process": "import, create, recall, review",
-    "output": "personal study workspace"
+    "output": "personal study workspace",
+    "icon": "GraduationCap",
+    "color": "violet",
+    "command": "learnflow",
+    "summary": "Turn notes and PDFs into flashcards and review them on a schedule."
+  },
+  {
+    "id": "PL-01",
+    "name": "Engineering Lab",
+    "layer": "public",
+    "type": "Public Layer",
+    "status": "ACTIVE",
+    "url": "https://www.lknzmzd.com/",
+    "description": "Primary project surface for robotics, embedded systems, experiments, and engineering builds.",
+    "input": "robotics concepts, hardware builds, project logs",
+    "process": "prototype, document, iterate, publish",
+    "output": "public engineering archive",
+    "icon": "Cpu",
+    "color": "orange",
+    "command": "lab",
+    "summary": "Explore robotics builds, embedded systems, and engineering experiments."
+  },
+  {
+    "id": "PL-02",
+    "name": "Portfolio / CV",
+    "layer": "public",
+    "type": "Professional Layer",
+    "status": "ACTIVE",
+    "url": "https://www.lknzmzd.net/",
+    "description": "Professional identity layer for robotics field engineering, automation experience, and career positioning.",
+    "input": "experience, skills, projects",
+    "process": "structure, translate, position",
+    "output": "career-facing profile",
+    "icon": "FileUser",
+    "color": "pink",
+    "command": "portfolio",
+    "summary": "View Ilkin’s experience in robotics, field engineering, and automation."
   },
   {
     "id": "TL-01",
@@ -69,7 +89,107 @@
     "description": "Warehouse robot incident parser and reporting interface for operational teams.",
     "input": "raw incidents, robot IDs, shift logs",
     "process": "parse, classify, validate, export",
-    "output": "Feishu-ready TSV + analytics"
+    "output": "Feishu-ready TSV + analytics",
+    "icon": "Wrench",
+    "color": "sky",
+    "command": "tk",
+    "summary": "Turn warehouse robot incident logs into reports and exportable tables."
+  },
+  {
+    "id": "EXT-01",
+    "name": "Copyflow",
+    "layer": "extensions",
+    "type": "Chrome extension",
+    "status": "SOURCE",
+    "url": "https://github.com/lknzmzd/LKNZMZD-COPYFLOW",
+    "description": "Organize copied text, snippets, and templates in a searchable clipboard library.",
+    "input": "selected text, copied snippets",
+    "process": "capture, tag, organize",
+    "output": "reusable clips and templates",
+    "icon": "Copy",
+    "color": "blue",
+    "command": "copyflow",
+    "summary": "Organize copied text, snippets, and templates in a searchable clipboard library."
+  },
+  {
+    "id": "EXT-02",
+    "name": "TabFlow",
+    "layer": "extensions",
+    "type": "Chrome extension",
+    "status": "SOURCE",
+    "url": "https://github.com/lknzmzd/LKNZMZD-TABFLOW",
+    "description": "Save groups of Chrome tabs as workspaces you can reopen later.",
+    "input": "open browser tabs",
+    "process": "group, save, restore",
+    "output": "reusable browsing sessions",
+    "icon": "PanelsTopLeft",
+    "color": "sky",
+    "command": "tabflow",
+    "summary": "Save groups of Chrome tabs as workspaces you can reopen later."
+  },
+  {
+    "id": "EXT-03",
+    "name": "TableXtract",
+    "layer": "extensions",
+    "type": "Chrome extension",
+    "status": "SOURCE",
+    "url": "https://github.com/lknzmzd/LKNZMZD-TABLEXTRACT",
+    "description": "Select a table on a webpage and export it to Excel, CSV, JSON, or TSV.",
+    "input": "webpage tables",
+    "process": "inspect, select, export",
+    "output": "Excel, CSV, JSON or TSV files",
+    "icon": "Table2",
+    "color": "mint",
+    "command": "tablextract",
+    "summary": "Select a table on a webpage and export it to Excel, CSV, JSON, or TSV."
+  },
+  {
+    "id": "EXT-04",
+    "name": "FormKeeper",
+    "layer": "extensions",
+    "type": "Chrome extension",
+    "status": "SOURCE",
+    "url": "https://github.com/lknzmzd/LKNZMZD-FORMKEEPER",
+    "description": "Keep unfinished form drafts on sites you choose and recover text when you return.",
+    "input": "draft form fields on approved sites",
+    "process": "save, review, restore",
+    "output": "recovered form drafts",
+    "icon": "ClipboardCheck",
+    "color": "orange",
+    "command": "formkeeper",
+    "summary": "Keep unfinished form drafts on sites you choose and recover text when you return."
+  },
+  {
+    "id": "EXT-05",
+    "name": "TextLens",
+    "layer": "extensions",
+    "type": "Chrome extension",
+    "status": "SOURCE",
+    "url": "https://github.com/lknzmzd/LKNZMZD-TEXTLENS",
+    "description": "Read, simplify, and edit selected text in a Chrome side panel.",
+    "input": "selected text",
+    "process": "review, transform, copy",
+    "output": "edited text and explanations",
+    "icon": "TextSearch",
+    "color": "violet",
+    "command": "textlens",
+    "summary": "Read, simplify, and edit selected text in a Chrome side panel."
+  },
+  {
+    "id": "EXT-06",
+    "name": "PriceGuard",
+    "layer": "extensions",
+    "type": "Chrome extension",
+    "status": "SOURCE",
+    "url": "https://github.com/lknzmzd/LKNZMZD-PRICEGUARD",
+    "description": "Track product prices, compare delivery costs, and get price-drop alerts.",
+    "input": "links and observed prices",
+    "process": "record, compare, monitor",
+    "output": "a price history and alerts",
+    "icon": "Tag",
+    "color": "pink",
+    "command": "priceguard",
+    "summary": "Track product prices, compare delivery costs, and get price-drop alerts."
   },
   {
     "id": "TL-02",
@@ -81,7 +201,11 @@
     "description": "Work-day, salary, report, template, and export system for contractor operations.",
     "input": "work days, salary profile, expenses",
     "process": "calculate, summarize, report",
-    "output": "structured work records"
+    "output": "structured work records",
+    "icon": "CalendarDays",
+    "color": "blue",
+    "command": "shiftlog",
+    "summary": "Track workdays, expenses, and salary for contractor reports."
   },
   {
     "id": "AI-01",
@@ -93,7 +217,11 @@
     "description": "Content generation, image rendering, approval, scheduling, and publishing pipeline.",
     "input": "ideas, prompts, schedules",
     "process": "generate, approve, render, publish",
-    "output": "scheduled AI content"
+    "output": "scheduled AI content",
+    "icon": "Bot",
+    "color": "violet",
+    "command": "ai",
+    "summary": "Prepare, review, and schedule Instagram posts with AI-assisted workflows."
   },
   {
     "id": "AI-02",
@@ -105,7 +233,11 @@
     "description": "Local AI memory ingestion layer for turning project history into searchable Obsidian knowledge.",
     "input": "conversation summaries, notes, files",
     "process": "chunk, tag, index, search",
-    "output": "AI-readable personal vault"
+    "output": "AI-readable personal vault",
+    "icon": "Brain",
+    "color": "mint",
+    "command": "obsidian",
+    "summary": "Organize project history into searchable knowledge in a local Obsidian vault."
   },
   {
     "id": "LAB-01",
@@ -117,7 +249,11 @@
     "description": "Dark cinematic AI visual experiments, abstract systems aesthetics, and short-form media tests.",
     "input": "visual prompts, dark concepts, motion loops",
     "process": "generate, curate, schedule",
-    "output": "experimental visual feed"
+    "output": "experimental visual feed",
+    "icon": "Orbit",
+    "color": "pink",
+    "command": "noctivis",
+    "summary": "Explore cinematic AI visuals, abstract motion studies, and short films."
   },
   {
     "id": "SIG-01",
@@ -129,7 +265,11 @@
     "description": "Public changelog and subscription surface for project updates, build logs, tool releases, robotics experiments, and system changes.",
     "input": "project changes, build logs, releases, field notes",
     "process": "classify, compress, publish, notify",
-    "output": "signals feed + subscription intake"
+    "output": "signals feed + subscription intake",
+    "icon": "Radio",
+    "color": "sky",
+    "command": "signals",
+    "summary": "Read the latest product releases, lab experiments, and engineering notes."
   },
   {
     "id": "DOC-01",
@@ -141,7 +281,11 @@
     "description": "Operating philosophy and standards behind the LKNZMZD system identity.",
     "input": "principles, constraints, direction",
     "process": "define, compress, enforce",
-    "output": "system doctrine"
+    "output": "system doctrine",
+    "icon": "BookOpenText",
+    "color": "orange",
+    "command": "doctrine",
+    "summary": "Read the design principles and working standards behind LKNZMZD projects."
   },
   {
     "id": "SIG-02",
@@ -153,7 +297,11 @@
     "description": "Subscription intake, unsubscribe handling, admin counts, export, campaign logs, delivery logs, and controlled Resend email sending.",
     "input": "email, interests, consent metadata",
     "process": "validate, protect, upsert, unsubscribe, count, export, send, log",
-    "output": "controlled subscribers + campaign/delivery records + email signals"
+    "output": "controlled subscribers + campaign/delivery records + email signals",
+    "icon": "Mail",
+    "color": "mint",
+    "command": "subscribe",
+    "summary": "Choose which project updates and engineering notes you receive by email."
   },
   {
     "id": "SIG-03",
@@ -165,6 +313,10 @@
     "description": "Private static admin surface for subscriber control, test sends, campaigns, and guarded broadcasts using the Worker ADMIN_TOKEN.",
     "input": "admin token, subscriber status filters, email message payloads",
     "process": "authorize, count, export, test-send, broadcast, log deliveries",
-    "output": "CSV/JSON exports + test emails + controlled broadcasts"
+    "output": "CSV/JSON exports + test emails + controlled broadcasts",
+    "icon": "ShieldCheck",
+    "color": "blue",
+    "command": "admin",
+    "summary": "Manage subscriber records, delivery logs, and email campaigns with an admin token."
   }
 ]

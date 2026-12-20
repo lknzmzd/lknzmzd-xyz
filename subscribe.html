@@ -8,7 +8,7 @@
   <meta name="description" content="Subscribe to LKNZMZD Signals for project updates, robotics builds, AI workflow notes, tooling releases, and field-engineering changes." />
   <link rel="canonical" href="https://lknzmzd.xyz/subscribe.html" />
 
-  <meta name="theme-color" content="#02060a" />
+  <meta name="theme-color" content="#080d13" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Subscribe to LKNZMZD Signals" />
   <meta property="og:description" content="Receive system signals when new tools, robotics builds, AI workflows, or field-engineering updates go live." />
@@ -18,41 +18,33 @@
   <meta name="signals-endpoint" content="https://signals.lknzmzd.xyz/subscribe" />
   <meta name="signals-base" content="https://signals.lknzmzd.xyz" />
 
-  <link rel="stylesheet" href="./style.css?v=2.7.1" />
+  <link rel="stylesheet" href="./style.css?v=3.0.0" />
   <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="preload" href="./assets/Inter_400Regular.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 
 <body data-page="subscribe">
-  <canvas id="systemCanvas" aria-hidden="true"></canvas>
-  <div class="noise" aria-hidden="true"></div>
-  <div class="scanline" aria-hidden="true"></div>
 
-  <header class="topbar" aria-label="LKNZMZD system header">
-    <a class="brand" href="./index.html" aria-label="LKNZMZD home">
-      <span class="brand-mark">L</span>
-      <span>
-        <strong>LKNZMZD.XYZ</strong>
-        <small>SIGNAL CONTROL / V2.7.1</small>
-      </span>
-    </a>
-
-    <nav class="topnav" aria-label="Primary navigation">
-      <a href="./index.html#modules">Modules</a>
-      <a href="./updates.html">Signals</a>
-      <a href="./status.html">Status</a>
-      <a href="./division.html">Doctrine</a>
-    </nav>
-
-    <div class="top-actions">
-      <button class="ghost-btn" id="openCommand" type="button" aria-label="Open command palette">
-        <span>CTRL</span><span>K</span>
-      </button>
-      <a class="primary-link" href="./updates.html">Signals</a>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap bar">
+      <a class="wordmark" href="./index.html" aria-label="LKNZMZD home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>LKNZMZD<span>.XYZ</span></span></a>
+      <nav id="navigation" aria-label="Main navigation">
+        <a href="./index.html#modules">Modules</a>
+        <a href="./index.html#feed">Signals</a>
+        <a href="./updates.html">Updates</a>
+        <a href="./status.html">Status</a>
+        <a href="./division.html">Doctrine</a>
+      </nav>
+      <div class="actions">
+        <button type="button" class="command-toggle" id="openCommand" aria-label="Open command palette" aria-keyshortcuts="Control+k Meta+k" title="Command palette"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#Terminal"/></svg><kbd>Ctrl K</kbd></button>
+        <a class="primary lab" href="https://www.lknzmzd.com/" target="_blank" rel="noopener noreferrer">Enter Lab <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#ArrowUpRight"/></svg></a>
+        <button type="button" id="menuToggle" aria-expanded="false" aria-label="Toggle navigation" aria-controls="navigation"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#Menu"/></svg><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#X"/></svg></button>
+      </div>
     </div>
   </header>
-
-  <main class="doc-shell subscribe-shell">
-    <section class="doc-card subscribe-hero reveal">
+  <main id="content" class="doc-shell subscribe-shell">
+    <section class="doc-card subscribe-hero">
       <div class="eyebrow">
         <span class="pulse-dot"></span> SIG-02 / SUBSCRIPTION INTAKE
       </div>
@@ -66,7 +58,7 @@
     </section>
 
     <section class="subscribe-layout">
-      <form class="subscribe-form reveal" id="subscribeForm">
+      <form class="subscribe-form" id="subscribeForm" method="post">
         <div class="form-grid">
           <label>
             <span>Email</span>
@@ -142,10 +134,10 @@
         <div id="subscribeOutput" class="subscribe-output" aria-live="polite"></div>
       </form>
 
-      <aside class="doctrine-card subscribe-side reveal">
+      <aside class="doctrine-card subscribe-side">
         <span class="eyebrow">DELIVERY STATUS</span>
 
-        <h2>Live intake. Confirmed delivery.</h2>
+        <h2>How delivery works</h2>
 
         <ul class="signal-benefits">
           <li>Subscription API runs on Cloudflare Worker.</li>
@@ -163,31 +155,41 @@
       </aside>
     </section>
   </main>
-
-  <dialog class="command-dialog" id="commandDialog" aria-label="Command palette">
-    <div class="command-shell">
-      <div class="command-top">
-        <span>COMMAND PALETTE</span>
-        <button type="button" id="closeCommand" aria-label="Close command palette">×</button>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div><a class="wordmark" href="./index.html" aria-label="LKNZMZD home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>LKNZMZD<span>.XYZ</span></span></a><p>Ilkin Azimzade · Robotics, automation, and AI workflows</p></div>
+      <nav aria-label="Gateway links">
+        <a href="./index.html#apps">Applications</a>
+        <a href="./index.html#extensions">Extensions</a>
+        <a href="https://www.lknzmzd.com/" target="_blank" rel="noopener noreferrer">Engineering Lab</a>
+        <a href="https://www.lknzmzd.net/" target="_blank" rel="noopener noreferrer">Portfolio / CV</a>
+        <a href="./division.html">Doctrine</a>
+      </nav>
+      <nav aria-label="Signals links">
+        <a href="./updates.html">Signals archive</a>
+        <a href="./subscribe.html">Subscribe</a>
+        <a href="./unsubscribe.html">Unsubscribe</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="./status.html">Status</a>
+      </nav>
+      <nav aria-label="More from LKNZMZD">
+        <a href="https://instagram.com/lknzmzdx" target="_blank" rel="noopener noreferrer">Instagram <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#ArrowUpRight"/></svg></a>
+        <a href="https://youtube.com/@Lknzmzd" target="_blank" rel="noopener noreferrer">YouTube <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#ArrowUpRight"/></svg></a>
+        <a href="./index.html?intro=1">Play intro</a>
+      </nav>
+    </div>
+  </footer>
+  <dialog class="overlay" id="commandDialog" aria-label="Command palette">
+    <div class="dialog-body">
+      <div class="cmd-line"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#Terminal"/></svg><input type="text" id="commandInput" aria-label="Search commands" placeholder="Find a module or type a command…" autocomplete="off" spellcheck="false">
+        <button class="icon-button" id="closeCommand" data-close aria-label="Close command palette"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#X"/></svg></button>
       </div>
-
-      <input
-        id="commandInput"
-        type="text"
-        autocomplete="off"
-        spellcheck="false"
-        placeholder="Type: open lab, signals, subscribe, status, doctrine, help..."
-      />
-
-      <div class="command-output" id="commandOutput">
-        <p>
-          <b>ready</b> — try <code>open lab</code>, <code>signals</code>,
-          <code>subscribe</code>, or <code>help</code>.
-        </p>
-      </div>
+      <div class="command-output" id="commandOutput"></div>
+      <p class="command-hint">↑ ↓ Navigate &nbsp; · &nbsp; Enter Open &nbsp; · &nbsp; Esc Close</p>
     </div>
   </dialog>
-
-  <script src="./main.js?v=2.7.2" type="module"></script>
+  <dialog class="overlay" id="moduleDialog" aria-labelledby="detailTitle"><div id="moduleDetails" class="dialog-body"></div></dialog>
+  <div id="toast" role="status"></div>
+  <script type="module" src="./main.js?v=3.0.0"></script>
 </body>
 </html>

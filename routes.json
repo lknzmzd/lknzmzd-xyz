@@ -19,5 +19,14 @@
   "career": "https://career.lknzmzd.com/#overview",
   "ownit": "https://ownit.lknzmzd.com/",
   "learnflow": "https://learnflow.lknzmzd.com/",
-  "apps": "./index.html#apps"
+  "apps": "./index.html#apps",
+  "copyflow": "https://github.com/lknzmzd/LKNZMZD-COPYFLOW",
+  "tabflow": "https://github.com/lknzmzd/LKNZMZD-TABFLOW",
+  "tablextract": "https://github.com/lknzmzd/LKNZMZD-TABLEXTRACT",
+  "formkeeper": "https://github.com/lknzmzd/LKNZMZD-FORMKEEPER",
+  "textlens": "https://github.com/lknzmzd/LKNZMZD-TEXTLENS",
+  "priceguard": "https://github.com/lknzmzd/LKNZMZD-PRICEGUARD",
+  "extensions": "./index.html#extensions",
+  "modules": "./index.html#modules",
+  "saved": "./index.html#saved"
 }

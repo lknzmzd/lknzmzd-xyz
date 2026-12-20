@@ -1,49 +1,33 @@
-const CACHE_VERSION = "lknzmzd-v2.7.2";
-const STATIC_CACHE = `${CACHE_VERSION}-static`;
+// The gateway only caches its own public static files. Never handle API requests.
+const CACHE = "lknzmzd-v3.0.0-static";
+self.addEventListener("install",event=>event.waitUntil(self.skipWaiting()));
+self.addEventListener("activate",event=>event.waitUntil((async()=>{
+  for(const name of await caches.keys()) {
+    if(name.startsWith("lknzmzd-") && name!==CACHE) await caches.delete(name);
+  }
+  await self.clients.claim();
+})()));
 
-self.addEventListener("install", (event) => {
-  self.skipWaiting();
-});
-
-self.addEventListener("activate", (event) => {
-  event.waitUntil((async () => {
-    const keys = await caches.keys();
-    await Promise.all(keys.map((key) => key.startsWith("lknzmzd-") && key !== STATIC_CACHE ? caches.delete(key) : null));
-    await self.clients.claim();
-  })());
-});
-
-async function networkFirst(request) {
+async function serve(request,fresh) {
+  const cache=await caches.open(CACHE);
+  const old=await cache.match(request);
+  if(old && !fresh) return old;
   try {
-    const response = await fetch(request, { redirect: "follow", cache: "no-store" });
+    const response=await fetch(request,{cache:"no-cache"});
+    if(response.ok && !response.redirected) {
+      try { await cache.put(request,response.clone()); } catch { /* Storage is optional. */ }
+    }
     return response;
   } catch (error) {
-    const cached = await caches.match(request);
-    return cached || Response.error();
+    if(old) return old;
+    throw error;
   }
 }
-
-async function cacheFirst(request) {
-  const cached = await caches.match(request);
-  if (cached) return cached;
-  const response = await fetch(request);
-  if (!response || response.redirected || response.status >= 300) return response;
-  const cache = await caches.open(STATIC_CACHE);
-  cache.put(request, response.clone());
-  return response;
-}
-
-self.addEventListener("fetch", (event) => {
-  const request = event.request;
-  const url = new URL(request.url);
-  if (url.origin !== location.origin) return;
-
-  if (request.mode === "navigate" || request.headers.get("accept")?.includes("text/html")) {
-    event.respondWith(networkFirst(request));
-    return;
-  }
-
-  if (/\.(js|css|json|png|jpg|jpeg|webp|svg|woff2?)$/i.test(url.pathname)) {
-    event.respondWith(cacheFirst(request));
-  }
+self.addEventListener("fetch",event=>{
+  const request=event.request, url=new URL(request.url);
+  if(request.method!=="GET" || url.origin!==location.origin) return;
+  const isDocument=request.mode==="navigate" && ["/","/index.html","/status.html","/division.html","/updates.html","/privacy.html"].includes(url.pathname) && !url.search;
+  const isRegistry=["/updates.json","/systems.json","/routes.json"].includes(url.pathname);
+  const isAsset=/^\/(assets\/|icons\/|[\w-]+\.(js|css)$|manifest\.webmanifest$)/.test(url.pathname);
+  if(isDocument || isRegistry || isAsset) event.respondWith(serve(request,isDocument||isRegistry||isAsset&&!url.search));
 });
